@@ -111,8 +111,12 @@ export const STORAGE = {
     server: true,
     defaultPort: 3306,
     env: (v) => ({
-      DATABASE_URL: `mysql://root:root@127.0.0.1:${v.databasePort}/${v.projectName}`,
-      DATABASE_URL_TEST: `mysql://root:root@127.0.0.1:${v.databasePort}/${v.projectName}_test`,
+      // mysql2 refuses to fetch the server's RSA key over a connection without TLS, so the
+      // first login to a fresh MySQL 8 container fails. This URL only ever points at the
+      // throwaway root:root container on 127.0.0.1 that lattice itself starts, so opting in
+      // here is safe; a real deployment sets its own DATABASE_URL with TLS.
+      DATABASE_URL: `mysql://root:root@127.0.0.1:${v.databasePort}/${v.projectName}?allowPublicKeyRetrieval=true`,
+      DATABASE_URL_TEST: `mysql://root:root@127.0.0.1:${v.databasePort}/${v.projectName}_test?allowPublicKeyRetrieval=true`,
     }),
     compose: (v) => ({
       image: 'mysql:8',
