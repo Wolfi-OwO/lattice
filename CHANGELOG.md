@@ -13,6 +13,8 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-26
+
 ### Security
 
 - The Spring Boot template now refuses compressed tokens. jjwt unpacks them without a size limit (GHSA-j78m-9g88-c867, no patched release).
@@ -474,7 +476,8 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
   both shipped green, because the test guarding the spelling only looked at the
   templates and never at the scaffolder itself. It looks at both now.
 
-[Unreleased]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Wolfi-OwO/lattice/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Wolfi-OwO/lattice/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Wolfi-OwO/lattice/compare/v1.2.0...v1.3.0
