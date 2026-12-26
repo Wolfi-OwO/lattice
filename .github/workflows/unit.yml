@@ -25,7 +25,10 @@ permissions:
 jobs:
   unit:
     name: node ${{ matrix.node }} · ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    # macOS runs on the Intel image: arm64 runners were so short of capacity that
+    # GitHub cancelled jobs before they started. The job keeps its old name
+    # because the branch ruleset requires it by name.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15-intel' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
