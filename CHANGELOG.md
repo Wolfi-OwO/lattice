@@ -13,6 +13,10 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
 
 ## [Unreleased]
 
+### Fixed
+
+- The local MySQL URL in generated projects allows key retrieval, so a fresh container accepts the first login.
+
 ## [1.5.0] - 2026-11-21
 
 ### Changed
