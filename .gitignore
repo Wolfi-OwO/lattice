@@ -39,3 +39,4 @@ stacks/**/.venv/
 /scripts/__pycache__/
 
 .DS_Store
+.caos/
