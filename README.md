@@ -1,6 +1,8 @@
+<p align="center"><img src=".github/brand/cover.png" alt="lattice" width="100%"></p>
+
 <div align="center">
 
-# lattice
+# <img src=".github/brand/icon.svg" width="32" height="32" alt=""> lattice
 
 **Pick a stack, pick a database, get a project that already runs.**
 A zero-dependency scaffolder whose output boots on the first command — no `npm install`, no `.env` to copy, no database to remember to start.
