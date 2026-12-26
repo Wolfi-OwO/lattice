@@ -2,7 +2,11 @@ package {{javaPackage}}.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.io.CompressionAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
@@ -42,6 +46,30 @@ public class JwtService {
 
     /** Throws JwtException if the token is malformed, expired or badly signed. */
     public Claims parse(String token) {
-        return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
+        /*
+         * Compressed tokens are refused: this service never issues them, and jjwt inflates them
+         * without a size limit (GHSA-j78m-9g88-c867, no patched release), so a small token could
+         * exhaust the heap.
+         */
+        return Jwts.parser()
+                .zip().add(new Refused("DEF")).add(new Refused("GZIP")).and()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    /** Takes the place of a built-in algorithm: jjwt does not accept an empty list. */
+    private record Refused(String getId) implements CompressionAlgorithm {
+
+        @Override
+        public OutputStream compress(OutputStream out) {
+            throw new UnsupportedJwtException("Compressed tokens are not issued here.");
+        }
+
+        @Override
+        public InputStream decompress(InputStream in) {
+            throw new UnsupportedJwtException("Compressed tokens are not accepted.");
+        }
     }
 }

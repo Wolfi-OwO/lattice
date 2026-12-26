@@ -13,6 +13,10 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
 
 ## [Unreleased]
 
+### Security
+
+- The Spring Boot template now refuses compressed tokens. jjwt unpacks them without a size limit (GHSA-j78m-9g88-c867, no patched release).
+
 ### Fixed
 
 - The local MySQL URL in generated projects allows key retrieval, so a fresh container accepts the first login.
