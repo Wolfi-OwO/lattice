@@ -13,6 +13,8 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-26
+
 ### Changed
 
 - The repository no longer contains the built documentation site or a compiled Python cache.
@@ -482,7 +484,8 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
   both shipped green, because the test guarding the spelling only looked at the
   templates and never at the scaffolder itself. It looks at both now.
 
-[Unreleased]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/Wolfi-OwO/lattice/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Wolfi-OwO/lattice/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Wolfi-OwO/lattice/compare/v1.3.0...v1.4.0
