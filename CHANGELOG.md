@@ -13,6 +13,12 @@ whose `[Unreleased]` section is empty is refused before any of that happens.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository no longer contains the built documentation site or a compiled Python cache.
+- The demo video moved to `docs/demo/`.
+- Added an icon and a cover picture to the README.
+
 ## [1.5.1] - 2026-12-26
 
 ### Security
