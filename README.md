@@ -1,18 +1,21 @@
+<p align="center"><img src=".github/brand/cover.png" alt="lattice" width="100%"></p>
+
 <div align="center">
 
-# lattice
+# <img src=".github/brand/icon.svg" width="32" height="32" alt=""> lattice
 
 **Pick a stack, pick a database, get a project that already runs.**
 A zero-dependency scaffolder whose output boots on the first command — no `npm install`, no `.env` to copy, no database to remember to start.
 
 **`npm create lattice@latest`**
 
-Published as [**create-lattice**](https://www.npmjs.com/package/create-lattice) — currently v1.4.0.
+Published as [**create-lattice**](https://www.npmjs.com/package/create-lattice) — currently v1.5.0.
 [Read the documentation](https://wolfi-owo.github.io/lattice/)
 
 [![Unit](https://github.com/Wolfi-OwO/lattice/actions/workflows/unit.yml/badge.svg)](https://github.com/Wolfi-OwO/lattice/actions/workflows/unit.yml)
 [![Release](https://img.shields.io/github/v/release/Wolfi-OwO/lattice?label=release&color=blue)](https://github.com/Wolfi-OwO/lattice/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+![Visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/lattice.json)
 
 [![npm](https://img.shields.io/npm/v/create-lattice?color=cb3837&logo=npm&logoColor=white)](https://www.npmjs.com/package/create-lattice)
 ![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)
